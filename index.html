@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Ôn tập KHTN 6 - 60 câu</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{overscroll-behavior:none}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#eef2f7;color:#1f2937;line-height:1.6;padding:16px;
+  -webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+  -webkit-touch-callout:none}
+.wrap{max-width:900px;margin:0 auto;transition:filter .25s}
+header{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border-radius:16px;padding:22px;text-align:center;box-shadow:0 8px 24px rgba(37,99,235,.25)}
+header .date{font-size:.95rem;font-weight:600;opacity:.92;margin-bottom:6px}
+header h1{font-size:1.35rem;margin-bottom:4px;letter-spacing:.3px}
+.card{background:#fff;border-radius:14px;padding:16px;margin-top:16px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.info{display:flex;gap:12px;flex-wrap:wrap}
+.info .field{flex:1;min-width:200px}
+label.lbl{font-weight:700;font-size:.9rem;display:block;margin-bottom:5px;color:#334155}
+input[type=text]{width:100%;padding:12px 13px;border:2px solid #dbe3ee;border-radius:10px;font-size:16px;outline:none;transition:.2s;font-family:inherit;-webkit-appearance:none}
+input[type=text]:focus{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.status-bar{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;background:#f8fafc;border:1.5px solid #e6ebf3;border-radius:12px;padding:12px 14px;margin-top:14px}
+.status-bar .item{font-weight:700;font-size:.92rem;color:#1e293b;display:flex;align-items:center;gap:6px}
+.status-bar .item .val{color:#dc2626;font-weight:900;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.status-bar .item .val.ok{color:#16a34a}
+.status-bar .item .val.warn{color:#f59e0b}
+.status-bar .item .val.danger{color:#dc2626;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.part-title{background:#f1f5ff;border-left:5px solid #2563eb;padding:11px 15px;border-radius:8px;font-weight:800;color:#1e40af;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;font-size:.95rem}
+.part-title .pt{font-size:.8rem;font-weight:700;color:#64748b}
+.q{padding:14px;border:1.5px solid #e6ebf3;border-radius:12px;margin-bottom:12px;background:#fcfdff}
+.qtext{font-weight:600;margin-bottom:10px;font-size:1rem}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:620px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;align-items:center;gap:9px;padding:12px 13px;border:1.5px solid #dbe3ee;border-radius:10px;cursor:pointer;transition:.15s;background:#fff;font-size:.98rem;min-height:48px}
+.opt:active{background:#f0f5ff;border-color:#93b4f5}
+.opt input{accent-color:#2563eb;width:20px;height:20px;cursor:pointer;flex-shrink:0}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fill input{max-width:100%;font-size:1.1rem;font-weight:600;text-align:center;letter-spacing:.5px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+button{flex:1;min-width:150px;padding:16px;border:none;border-radius:12px;font-size:1rem;font-weight:800;cursor:pointer;transition:.2s;font-family:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#btnSubmit{background:linear-gradient(135deg,#2563eb,#4f46e5);color:#fff;box-shadow:0 6px 18px rgba(37,99,235,.3)}
+#btnSend{background:linear-gradient(135deg,#16a34a,#059669);color:#fff;box-shadow:0 6px 18px rgba(22,163,74,.3)}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+#result{display:none;text-align:center;margin-top:16px}
+#result.show{display:block}
+.score-big{font-size:2.8rem;font-weight:900;color:#2563eb;line-height:1.2}
+.score-detail{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.score-detail div{background:#f1f5f9;padding:9px 16px;border-radius:10px;font-weight:700;font-size:.9rem}
+.time-info{margin-top:14px;font-weight:700;color:#dc2626;font-size:1rem}
+.foot{text-align:center;color:#475569;font-size:.82rem;margin:22px 0 10px;font-weight:600;padding:0 8px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(200%);background:#0f172a;color:#fff;padding:13px 20px;border-radius:12px;font-weight:700;transition:.35s;z-index:99;max-width:90%;text-align:center;font-size:.92rem}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast.warn{background:#dc2626}
+.notice{background:#fff7ed;border-left:5px solid #f59e0b;color:#92400e;padding:11px 15px;border-radius:8px;font-size:.88rem;font-weight:600;margin-top:14px;line-height:1.55}
+
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 3px;font-size:.95em;position:relative;top:-1px}
+.frac .num{border-bottom:1.5px solid currentColor;padding:0 3px}
+.frac .den{padding:0 3px}
+.mixed{display:inline-flex;align-items:center;vertical-align:middle;margin:0 3px}
+.mixed .whole{font-size:1.1em;font-weight:700;margin-right:3px}
+.mixed .frac{font-size:.85em}
+.pow{display:inline-block;font-size:.75em;vertical-align:super;line-height:0;font-weight:700;margin-left:1px}
+.sub{font-size:.72em;vertical-align:sub;line-height:0;font-weight:inherit}
+
+/* ===== BÀN PHÍM CÔNG THỨC HÓA HỌC (PHẦN III) ===== */
+.fill input{font-size:1.25rem;font-weight:700;text-align:center;letter-spacing:.5px;
+  background:#fff;border:2px solid #cbd5e1;color:#0f172a}
+.fill input:focus{border-color:#2563eb;box-shadow:0 0 0 4px rgba(37,99,235,.15)}
+.chem-preview{margin-top:8px;font-size:1.15rem;font-weight:700;color:#1e40af;text-align:center;
+  min-height:1.6em;background:#eff6ff;border:1.5px dashed #93c5fd;border-radius:10px;padding:8px;
+  font-family:'Cambria Math','Times New Roman',serif}
+.chem-preview.empty{color:#94a3b8;font-weight:600;font-style:italic;font-size:.95rem}
+.chem-preview .err{color:#dc2626}
+
+.keypad{margin-top:10px;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:12px;padding:10px}
+.keypad .kp-title{font-size:.82rem;font-weight:800;color:#475569;margin-bottom:8px;text-transform:uppercase;letter-spacing:.4px}
+.kp-row{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:6px}
+.kp-row.kp-row-4{grid-template-columns:repeat(6,1fr)}
+@media(max-width:520px){.kp-row{grid-template-columns:repeat(5,1fr)}}
+.kp-btn{padding:10px 4px;border:1.5px solid #cbd5e1;background:#fff;border-radius:8px;
+  font-size:.95rem;font-weight:800;color:#1e293b;cursor:pointer;transition:.12s;
+  font-family:'Cambria Math','Times New Roman',serif;touch-action:manipulation;min-height:42px}
+.kp-btn:active{background:#dbeafe;border-color:#2563eb;transform:scale(.95)}
+.kp-btn.sub-btn{color:#1d4ed8;background:#eff6ff;border-color:#93c5fd}
+.kp-btn.action-btn{color:#fff;background:linear-gradient(135deg,#64748b,#475569);border:none}
+.kp-btn.action-btn:active{background:#334155}
+.kp-btn.del-btn{color:#fff;background:linear-gradient(135deg,#ef4444,#dc2626);border:none}
+.kp-hint{font-size:.78rem;color:#64748b;font-weight:600;margin-top:6px;line-height:1.5}
+.kp-hint b{color:#1d4ed8}
+
+.blur-overlay{position:fixed;inset:0;background:rgba(15,23,42,.96);color:#fff;display:none;align-items:center;justify-content:center;z-index:9998;font-size:1.2rem;font-weight:800;text-align:center;padding:24px;line-height:1.6;flex-direction:column}
+.blur-overlay.show{display:flex}
+.blur-overlay .big{font-size:3rem;margin-bottom:16px}
+.blur-overlay .sub{font-size:.78em;opacity:.85;margin-top:14px;font-weight:600}
+body.blurred .wrap{filter:blur(20px);pointer-events:none}
+
+.warn-modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;z-index:9999;padding:16px}
+.warn-modal.show{display:flex}
+.warn-box{background:#fff;border-radius:16px;max-width:480px;width:100%;padding:24px;text-align:center;border-top:6px solid #dc2626;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.warn-box h2{color:#dc2626;font-size:1.2rem;margin-bottom:10px}
+.warn-box p{color:#334155;margin-bottom:10px;font-size:.95rem;line-height:1.55}
+.warn-box .count{display:inline-block;background:#fef3c7;color:#92400e;font-weight:900;padding:6px 14px;border-radius:20px;margin:8px 0;font-size:1rem}
+.warn-box button{margin-top:14px;background:linear-gradient(135deg,#dc2626,#b91c1c);color:#fff;padding:14px;border-radius:10px;width:100%;font-weight:800;border:none;cursor:pointer;font-size:1rem}
+
+.start-overlay{position:fixed;inset:0;background:#0f172a;color:#fff;display:flex;align-items:center;justify-content:center;z-index:10000;padding:20px;text-align:center}
+.start-overlay .box{max-width:480px;width:100%}
+.start-overlay h1{font-size:1.3rem;margin-bottom:16px}
+.start-overlay ul{text-align:left;background:rgba(255,255,255,.08);padding:16px 20px;border-radius:12px;font-size:.92rem;line-height:1.8;margin-bottom:18px}
+.start-overlay li{margin-bottom:4px}
+.start-overlay button{background:linear-gradient(135deg,#16a34a,#059669);color:#fff;padding:16px 24px;border:none;border-radius:12px;font-weight:800;font-size:1.05rem;cursor:pointer;width:100%}
+.start-overlay.hide{display:none}
+</style>
+</head>
+<body>
+
+<div class="start-overlay" id="startOverlay">
+  <div class="box">
+    <h1>📘 ÔN TẬP KHTN 6 - 60 CÂU</h1>
+    <ul>
+      <li>⏱️ Bài làm <b>một lần duy nhất, Lấy vở kiểm tra để ghi lại bài làm</b></li>
+      <li>🚫 <b>Không</b> được rời khỏi màn hình làm bài</li>
+      <li>👁️ Hệ thống <b>ghi nhận mọi lần chuyển app/tab</b></li>
+      <li>⚠️ Rời màn hình <b>3 lần</b> → <b>tự động nộp bài</b></li>
+      <li>⏳ Rời màn hình quá <b>30 giây</b> → <b>tự động nộp bài</b></li>
+      <li>📵 Chuyển sang app khác để tra Google/ChatGPT đều bị phát hiện</li>
+      <li>⌨️ Phần III có <b>bàn phím công thức hóa học</b> – bấm nút để chèn chỉ số dưới</li>
+    </ul>
+    <button id="btnStart">✅ TÔI ĐÃ HIỂU – BẮT ĐẦU LÀM BÀI</button>
+  </div>
+</div>
+
+<div class="wrap" id="mainWrap">
+
+  <header>
+    <div class="date">📅 Ôn tập KHTN 6 - 60 câu</div>
+    <h1>📘 ÔN TẬP KHTN 6 - 60 CÂU</h1>
+  </header>
+
+  <div class="card info">
+    <div class="field">
+      <label class="lbl">Họ và tên học sinh</label>
+      <input type="text" id="sName" placeholder="Nhập họ và tên..." autocomplete="off">
+    </div>
+    <div class="field">
+      <label class="lbl">Lớp</label>
+      <input type="text" id="sClass" placeholder="Ví dụ: 6A" autocomplete="off">
+    </div>
+    <div class="notice">⚠️ <b>Bắt buộc:</b> Không được thoát khỏi màn hình này. Hệ thống đang giám sát.</div>
+  </div>
+
+  <div class="status-bar">
+    <div class="item">⏱️ Thời gian: <span class="val" id="timerInfo">00:00</span></div>
+    <div class="item">👁️ Rời màn hình: <span class="val ok" id="violationInfo">0 / 3</span></div>
+  </div>
+
+  <div class="card" id="part1">
+    <div class="part-title">
+      <span>PHẦN I. CHỌN ĐÁP ÁN ĐÚNG (12 câu)</span>
+      <span class="pt">3,0 điểm – 0,25đ/câu</span>
+    </div>
+    <div id="p1box"></div>
+  </div>
+
+  <div class="card" id="part2">
+    <div class="part-title">
+      <span>PHẦN II. CHỌN ĐÚNG – SAI (8 câu)</span>
+      <span class="pt">4,0 điểm – 0,5đ/câu</span>
+    </div>
+    <div id="p2box"></div>
+  </div>
+
+  <div class="card" id="part3">
+    <div class="part-title">
+      <span>PHẦN III. ĐIỀN ĐÁP ÁN VÀO Ô TRỐNG (6 câu)</span>
+      <span class="pt">3,0 điểm – 0,5đ/câu</span>
+    </div>
+    <div class="notice" style="background:#eff6ff;border-left-color:#2563eb;color:#1e40af;margin-bottom:14px">
+      💡 <b>Hướng dẫn nhập công thức hóa học:</b> Bấm vào ô nhập → dùng <b>bàn phím công thức</b> bên dưới để chèn chỉ số dưới (₂, ₃, ₄...) và ký hiệu. Ví dụ: gõ <b>C</b> rồi bấm <b>H</b> rồi bấm <b>₄</b> sẽ được <b>CH₄</b>. Hệ thống chấp nhận cả cách gõ số thường (CH4).
+    </div>
+    <div id="p3box"></div>
+  </div>
+
+  <div class="btns">
+    <button id="btnSubmit">✅ CHẤM BÀI VÀ GỬI KẾT QUẢ</button>
+    <button id="btnSend" disabled style="display:none">📤 GỬI LẠI KẾT QUẢ</button>
+  </div>
+
+  <div class="card" id="result">
+    <div>Kết quả của bạn</div>
+    <div class="score-big" id="scoreBig">0</div>
+    <div class="score-detail" id="scoreDetail"></div>
+    <div class="time-info" id="timeResult"></div>
+  </div>
+
+  <div class="foot">Bản quyền của GV: Nguyễn Thị Diệp - Trường THCS Tây Thái Ninh</div>
+</div>
+
+<div class="blur-overlay" id="blurOverlay">
+  <div class="big">🚫</div>
+  <div>BÀI LÀM ĐANG BỊ TẠM ẨN</div>
+  <div class="sub">Hệ thống phát hiện bạn vừa rời khỏi màn hình làm bài.<br>Hành vi này đã được ghi lại và báo cho giáo viên.<br>Hãy quay lại làm bài ngay!</div>
+</div>
+
+<div class="warn-modal" id="warnModal">
+  <div class="warn-box">
+    <h2>⚠️ CẢNH BÁO VI PHẠM</h2>
+    <p id="warnMsg">Bạn vừa rời khỏi màn hình làm bài.</p>
+    <div class="count" id="warnCount">Lần 1 / 3</div>
+    <p style="font-size:.85rem;color:#64748b">Vi phạm <b>lần thứ 3</b> hoặc rời màn hình quá <b>30 giây</b> sẽ bị <b>tự động nộp bài</b> ngay lập tức.</p>
+    <button id="warnBtn">ĐÃ HIỂU – QUAY LẠI BÀI LÀM</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================== HÀM HIỂN THỊ PHÂN SỐ / HỖN SỐ / LŨY THỪA / CÔNG THỨC HÓA HỌC ================== */
+function h(s){
+  if(!s) return "";
+  s = s.replace(/\{\((-?\d+)\s+(\d+)\/(\d+)\)\^(\d+)\}/g, (m,w,a,b,c)=>
+    `<span class="mixed"><span class="whole">${w}</span><span class="frac"><span class="num">${a}</span><span class="den">${b}</span></span></span><span class="pow">${c}</span>`
+  );
+  s = s.replace(/\{\((-?\d+)\/(\d+)\)\^(\d+)\}/g, (m,a,b,c)=>
+    `<span class="frac"><span class="num">${a}</span><span class="den">${b}</span></span><span class="pow">${c}</span>`
+  );
+  s = s.replace(/\{(-?\d+)\^(\d+)\}/g, (m,a,b)=>
+    `${a}<span class="pow">${b}</span>`
+  );
+  s = s.replace(/\{(-?\d+)\s+(\d+)\/(\d+)\}/g, (m,w,a,b)=>
+    `<span class="mixed"><span class="whole">${w}</span><span class="frac"><span class="num">${a}</span><span class="den">${b}</span></span></span>`
+  );
+  s = s.replace(/\{(-?\d+)\/(\d+)\}/g, (m,a,b)=>
+    `<span class="frac"><span class="num">${a}</span><span class="den">${b}</span></span>`
+  );
+  return s;
+}
+
+/* ============ CHUYỂN CHỈ SỐ DƯỚI UNICODE ↔ SỐ THƯỜNG ============ */
+const SUB_MAP = {'₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9'};
+const SUP_MAP = {'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9'};
+
+function subToNum(s){
+  return String(s).replace(/[₀-₉]/g, ch => SUB_MAP[ch] || ch);
+}
+function supToNum(s){
+  return String(s).replace(/[⁰-⁹]/g, ch => SUP_MAP[ch] || ch);
+}
+/* Chuyển công thức hóa học về dạng "phẳng" để so sánh */
+function flatFormula(s){
+  if(s === null || s === undefined) return "";
+  let t = String(s);
+  t = subToNum(t);
+  t = supToNum(t);
+  t = t.replace(/\s+/g,"");           // bỏ khoảng trắng
+  t = t.replace(/[–—−]/g,"-");        // đồng nhất dấu trừ
+  return t.toLowerCase();
+}
+
+/* ================== NGÂN HÀNG CÂU HỎI ================== */
+/* PHẦN I: 40 câu trắc nghiệm 4 lựa chọn (từ câu 1-40 file Word) */
+const MCQ = [
+  {q:"Dụng cụ dùng để đo nhiệt độ của vật là gì?",
+   a:"Nhiệt kế.", opts:["Lực kế.","Nhiệt kế.","Cân đồng hồ.","Bình chia độ."]},
+  {q:"Trong thang nhiệt độ Celsius, nhiệt độ của nước đá đang tan là bao nhiêu?",
+   a:"0°C", opts:["0°C","100°C","37°C","273°C"]},
+  {q:"Vật thể nào sau đây là vật thể nhân tạo?",
+   a:"Chiếc bút bi.", opts:["Cây bàng.","Con sông.","Chiếc bút bi.","Hòn đá."]},
+  {q:"Tính chất nào sau đây là tính chất hóa học của chất?",
+   a:"Khả năng bị phân hủy tạo ra chất mới.", opts:["Tính tan trong nước.","Nhiệt độ nóng chảy.","Khả năng bị phân hủy tạo ra chất mới.","Khối lượng riêng."]},
+  {q:"Chất ở thể khí có đặc điểm cơ bản nào sau đây?",
+   a:"Không có hình dạng và thể tích xác định, dễ bị nén.", opts:["Có hình dạng và thể tích xác định.","Có thể tích xác định nhưng không có hình dạng xác định.","Không có hình dạng và thể tích xác định, dễ bị nén.","Rất khó bị nén và không lan tỏa được."]},
+  {q:"Quá trình chuyển từ thể lỏng sang thể rắn được gọi là sự gì?",
+   a:"Sự đông đặc.", opts:["Sự nóng chảy.","Sự đông đặc.","Sự bay hơi.","Sự ngưng tụ."]},
+  {q:"Trong không khí sạch, khí oxygen chiếm khoảng bao nhiêu phần trăm về thể tích?",
+   a:"21%", opts:["78%","21%","1%","50%"]},
+  {q:"Khí oxygen có vai trò duy trì sự sống và sự gì?",
+   a:"Sự cháy.", opts:["Sự quang hợp.","Sự cháy.","Sự đông đặc.","Sự hòa tan."]},
+  {q:"Bậc phân loại sinh vật nào sau đây là bậc nhỏ nhất (cơ bản nhất)?",
+   a:"Loài.", opts:["Giới.","Ngành.","Họ.","Loài."]},
+  {q:"Theo hệ thống phân loại 5 giới của Whittaker, sinh vật được chia thành 5 giới là: Khởi sinh, Nguyên sinh, Nấm, Thực vật và giới nào?",
+   a:"Động vật.", opts:["Động vật.","Vi khuẩn.","Tảo.","Dương xỉ."]},
+  {q:"Khóa lưỡng phân là cách phân loại sinh vật dựa trên cơ sở nào?",
+   a:"Một đôi đặc điểm đối lập để phân chia sinh vật thành hai nhóm.", opts:["Một đôi đặc điểm đối lập để phân chia sinh vật thành hai nhóm.","Kích thước từ lớn đến nhỏ của sinh vật.","Môi trường sống trên cạn hay dưới nước.","Giá trị dinh dưỡng của sinh vật đối với con người."]},
+  {q:"Vi khuẩn thuộc giới sinh vật nào?",
+   a:"Giới Khởi sinh.", opts:["Giới Nguyên sinh.","Giới Khởi sinh.","Giới Nấm.","Giới Thực vật."]},
+  {q:"Đặc điểm cấu tạo tế bào của vi khuẩn là gì?",
+   a:"Chưa có nhân hoàn chỉnh (nhân sơ).", opts:["Có nhân thực hoàn chỉnh.","Chưa có nhân hoàn chỉnh (nhân sơ).","Có lục lạp để quang hợp như thực vật.","Có kích thước lớn, nhìn thấy bằng mắt thường."]},
+  {q:"Vi khuẩn nào sau đây có vai trò chính trong quá trình lên men làm sữa chua?",
+   a:"Vi khuẩn Lactobacillus.", opts:["Vi khuẩn Lactobacillus.","Vi khuẩn lao.","Vi khuẩn tả.","Vi khuẩn E. coli gây bệnh."]},
+  {q:"Trong quy trình làm sữa chua, bước ủ ấm hỗn hợp sữa ở nhiệt độ khoảng 40 – 45°C nhằm mục đích gì?",
+   a:"Tạo điều kiện nhiệt độ thuận lợi cho vi khuẩn lactic sinh trưởng và phát triển.", opts:["Tiêu diệt toàn bộ vi khuẩn có trong sữa.","Tạo điều kiện nhiệt độ thuận lợi cho vi khuẩn lactic sinh trưởng và phát triển.","Làm sữa đông đặc lại ngay lập tức do nhiệt.","Làm bốc hơi bớt lượng nước trong sữa."]},
+  {q:"Đơn vị đo lực trong hệ đo lường hợp pháp của nước ta là gì?",
+   a:"Niutơn (N)", opts:["Kilôgam (kg)","Niutơn (N)","Mét (m)","Giây (s)"]},
+  {q:"Tác dụng đẩy, kéo của vật này lên vật khác được gọi là gì?",
+   a:"Lực.", opts:["Khối lượng.","Lực.","Trọng lượng.","Vận tốc."]},
+  {q:"Để biểu diễn một vectơ lực trên hình vẽ, người ta dùng một mũi tên có gốc đặt tại đâu?",
+   a:"Điểm đặt của lực.", opts:["Điểm đặt của lực.","Đầu mút của lực.","Trung điểm của hình vẽ.","Vị trí bất kì ngoài vật."]},
+  {q:"Dụng cụ dùng để đo độ lớn của lực trong phòng thí nghiệm là gì?",
+   a:"Lực kế.", opts:["Nhiệt kế.","Tốc kế.","Lực kế.","Áp kế."]},
+  {q:"Biến dạng nào sau đây là biến dạng đàn hồi?",
+   a:"Kéo giãn một chiếc lò xo rồi thả tay ra, lò xo trở về hình dạng ban đầu.", opts:["Bẻ gãy một chiếc đũa tre.","Kéo giãn một chiếc lò xo rồi thả tay ra, lò xo trở về hình dạng ban đầu.","Vo tròn một tờ giấy nháp.","Nặn một cục đất sét thành hình con vật."]},
+  {q:"Trọng lực là lực hút của thiên thể nào tác dụng lên vật?",
+   a:"Trái Đất.", opts:["Mặt Trăng.","Trái Đất.","Mặt Trời.","Sao Hỏa."]},
+  {q:"Trọng lực có phương và chiều như thế nào?",
+   a:"Phương thẳng đứng, chiều hướng về phía Trái Đất (từ trên xuống dưới).", opts:["Phương nằm ngang, chiều từ trái sang phải.","Phương thẳng đứng, chiều hướng từ dưới lên trên.","Phương thẳng đứng, chiều hướng về phía Trái Đất (từ trên xuống dưới).","Phương xiên góc 45°, chiều hướng xuống dưới."]},
+  {q:"Độ lớn của trọng lực tác dụng lên một vật được gọi là gì?",
+   a:"Trọng lượng của vật.", opts:["Khối lượng của vật.","Thể tích của vật.","Trọng lượng của vật.","Khối lượng riêng của vật."]},
+  {q:"Lực ma sát trượt xuất hiện trong trường hợp nào sau đây?",
+   a:"Một vật trượt trên bề mặt của một vật khác.", opts:["Một vật trượt trên bề mặt của một vật khác.","Một vật lăn trên bề mặt của một vật khác.","Một vật nằm yên trên mặt sàn nằm ngang.","Một vật rơi tự do trong chân không."]},
+  {q:"Lực cản của nước tác dụng lên một vật chuyển động trong nước có chiều như thế nào?",
+   a:"Ngược chiều chuyển động của vật.", opts:["Cùng chiều chuyển động của vật.","Ngược chiều chuyển động của vật.","Vuông góc với chiều chuyển động của vật.","Hướng thẳng đứng từ trên xuống dưới."]},
+  {q:"Vì sao người ta không dùng nhiệt kế y tế để đo nhiệt độ của nước đang sôi?",
+   a:"Vì giới hạn đo của nhiệt kế y tế chỉ đến 42°C, thấp hơn nhiệt độ nước sôi (100°C) nên sẽ làm vỡ nhiệt kế.", opts:["Vì nhiệt kế y tế có độ chia nhỏ nhất quá lớn.","Vì giới hạn đo của nhiệt kế y tế chỉ đến 42°C, thấp hơn nhiệt độ nước sôi (100°C) nên sẽ làm vỡ nhiệt kế.","Vì thủy ngân trong nhiệt kế y tế sẽ đông đặc ở 100°C.","Vì nhiệt kế y tế chỉ đo được nhiệt độ của cơ thể sống."]},
+  {q:"Hiện tượng nào sau đây có sự tạo thành chất mới (biến đổi hóa học)?",
+   a:"Đun nóng đường kính trắng chuyển thành chất màu đen có vị đắng (caramen cháy).", opts:["Thủy tinh nóng chảy được thổi thành bình cầu.","Đun nóng đường kính trắng chuyển thành chất màu đen có vị đắng (caramen cháy).","Nước lỏng bốc hơi thành hơi nước.","Dây đồng được kéo dài thành sợi nhỏ."]},
+  {q:"Vào những ngày trời nồm (độ ẩm không khí cao), nền nhà lát gạch hoa thường bị đọng nước. Hiện tượng này là do nguyên nhân nào?",
+   a:"Hơi nước trong không khí gặp nền nhà lạnh nên ngưng tụ thành các giọt nước.", opts:["Nước từ dưới lòng đất thấm ngược lên nền nhà.","Hơi nước trong không khí gặp nền nhà lạnh nên ngưng tụ thành các giọt nước.","Nền nhà tự tiết ra nước khi nhiệt độ tăng.","Nước mưa hắt từ ngoài cửa sổ vào."]},
+  {q:"Khi nhóm bếp củi, người ta thường thổi không khí vào bếp hoặc dùng quạt để quạt nhẹ. Việc làm này có tác dụng gì?",
+   a:"Cung cấp thêm khí oxygen giúp sự cháy diễn ra mạnh hơn.", opts:["Làm giảm nhiệt độ của củi để củi cháy từ từ.","Cung cấp thêm khí oxygen giúp sự cháy diễn ra mạnh hơn.","Đẩy bớt khí nitrogen ra khỏi bếp.","Làm cho củi khô nhanh hơn."]},
+  {q:"Tại sao việc phân loại thế giới sống lại có ý nghĩa quan trọng đối với nghiên cứu khoa học?",
+   a:"Giúp xác định được tên sinh vật và nhận ra sự đa dạng cũng như mối quan hệ họ hàng giữa các nhóm sinh vật.", opts:["Giúp xác định được tên sinh vật và nhận ra sự đa dạng cũng như mối quan hệ họ hàng giữa các nhóm sinh vật.","Giúp biến đổi các loài sinh vật có hại thành sinh vật có lợi.","Giúp làm tăng số lượng cá thể của các loài quý hiếm trong tự nhiên.","Giúp tất cả các loài sinh vật có cùng một tên gọi duy nhất trên toàn thế giới."]},
+  {q:"Vì sao thức ăn để lâu ở nhiệt độ phòng thường bị ôi thiu?",
+   a:"Do vi khuẩn hoại sinh xâm nhập, sinh sản nhanh trong điều kiện nhiệt độ thích hợp và phân hủy thức ăn.", opts:["Do thức ăn tự biến chất theo thời gian mà không cần tác nhân bên ngoài.","Do vi khuẩn hoại sinh xâm nhập, sinh sản nhanh trong điều kiện nhiệt độ thích hợp và phân hủy thức ăn.","Do khí oxygen trong không khí làm đông đặc thức ăn.","Do ánh sáng mặt trời làm mất hết chất dinh dưỡng trong thức ăn."]},
+  {q:"Khi làm sữa chua, tại sao cần cho một hộp sữa chua cái (sữa chua thành phẩm) vào hỗn hợp sữa ấm?",
+   a:"Để cung cấp nguồn giống vi khuẩn Lactobacillus ban đầu cho quá trình lên men.", opts:["Để tạo hương vị thơm ngon và màu sắc đẹp cho sữa.","Để cung cấp nguồn giống vi khuẩn Lactobacillus ban đầu cho quá trình lên men.","Để làm giảm nhiệt độ của hỗn hợp sữa xuống mức thích hợp.","Để sữa không bị vón cục khi ủ."]},
+  {q:"Trường hợp nào sau đây chứng tỏ lực tác dụng làm vật vừa biến dạng, vừa biến đổi chuyển động?",
+   a:"Quả bóng đang nằm yên trên sân thì bị cầu thủ sút bay về phía khung thành.", opts:["Quả bóng đang nằm yên trên sân thì bị cầu thủ sút bay về phía khung thành.","Chiếc lò xo bị kéo giãn ra rồi giữ đứng yên.","Viên bi đang lăn chậm dần trên mặt sàn nằm ngang rồi dừng lại.","Quả táo rụng từ trên cây rơi thẳng đứng xuống đất."]},
+  {q:"Một lực F có phương nằm ngang, chiều từ phải sang trái và độ lớn F = 40 N. Nếu chọn tỉ xích 1 cm ứng với 10 N thì mũi tên biểu diễn lực F có đặc điểm như thế nào?",
+   a:"Hướng từ phải sang trái, độ dài 4 cm.", opts:["Hướng từ phải sang trái, độ dài 4 cm.","Hướng từ trái sang phải, độ dài 4 cm.","Hướng từ phải sang trái, độ dài 40 cm.","Hướng thẳng đứng từ trên xuống, độ dài 4 cm."]},
+  {q:"Tại sao khi đi bơi, người bơi thường duỗi thẳng người và chụm hai tay về phía trước khi lướt nước?",
+   a:"Để giảm diện tích mặt cản của cơ thể, từ đó giảm lực cản của nước giúp bơi nhanh hơn.", opts:["Để tăng diện tích mặt cản, giúp nước đẩy người tiến về phía trước nhanh hơn.","Để giảm diện tích mặt cản của cơ thể, từ đó giảm lực cản của nước giúp bơi nhanh hơn.","Để làm giảm trọng lượng của cơ thể trong nước.","Để giữ thăng bằng tốt hơn khi nổi trên mặt nước."]},
+  {q:"Một nhiệt kế bị hỏng vạch chia độ nhưng vẫn hoạt động tốt. Khi nhúng bầu nhiệt kế vào nước đá đang tan, mực chất lỏng cao 2 cm. Khi nhúng vào hơi nước đang sôi (ở áp suất chuẩn), mực chất lỏng cao 22 cm. Khi nhúng nhiệt kế này vào một cốc nước ấm, mực chất lỏng cao 10 cm. Nhiệt độ của cốc nước ấm đó là bao nhiêu?",
+   a:"40°C.", opts:["40°C.","50°C.","45°C.","35°C."]},
+  {q:"Một phòng học hình hộp chữ nhật có kích thước dài 8 m, rộng 6 m và cao 3,5 m. Biết khí oxygen chiếm 21% thể tích không khí. Thể tích khí oxygen có trong phòng học đó là bao nhiêu?",
+   a:"35,28 m³.", opts:["168 m³.","35,28 m³.","131,04 m³.","17,5 m³."]},
+  {q:"Một lò xo treo thẳng đứng có chiều dài tự nhiên l₀ = 15 cm. Khi treo một vật có trọng lượng P₁ = 2 N vào đầu dưới của lò xo thì lò xo có chiều dài l₁ = 17 cm. Nếu treo thêm một vật có trọng lượng P₂ = 3 N (tổng trọng lượng treo vào là 5 N, vẫn trong giới hạn đàn hồi) thì chiều dài của lò xo lúc này là bao nhiêu?",
+   a:"20 cm.", opts:["18 cm.","20 cm.","22 cm.","25 cm."]},
+  {q:"Một túi đường có khối lượng 2,5 kg và một quả dưa hấu có trọng lượng 35 N. Tổng trọng lượng của cả túi đường và quả dưa hấu là bao nhiêu? (Lấy 1 kg chịu trọng lực 10 N)",
+   a:"60 N.", opts:["37,5 N.","60 N.","28,5 N.","352,5 N."]},
+  {q:"Trong một trò chơi kéo co, đội A kéo sợi dây về bên trái với lực F_A = 1200 N, đội B kéo sợi dây về bên phải với lực F_B = 1350 N. Sợi dây sẽ chuyển động về phía nào và với lực kéo chênh lệch là bao nhiêu?",
+   a:"Về bên phải với lực 150 N.", opts:["Về bên trái với lực 150 N.","Về bên phải với lực 150 N.","Đứng yên vì hai lực cân bằng.","Về bên phải với lực 2550 N."]}
+];
+
+/* PHẦN II: 8 câu Đúng/Sai – lấy từ các câu 41–50 (mỗi câu chọn 1 ý tiêu biểu) */
+const TF = [
+  {q:"Nhiệt độ là số đo độ \"nóng\", \"lạnh\" của một vật.", a:true},
+  {q:"Trong thang nhiệt độ Celsius, nhiệt độ sôi của nước tinh khiết ở áp suất tiêu chuẩn là 100°C.", a:true},
+  {q:"Có thể dùng nhiệt kế rượu để đo trực tiếp nhiệt độ của nước đang sôi.", a:false},
+  {q:"Mọi vật thể xung quanh ta đều được tạo nên từ một hoặc nhiều chất khác nhau.", a:true},
+  {q:"Chất ở thể lỏng có thể tích xác định và luôn giữ nguyên một hình dạng cố định bất kể bình chứa.", a:false},
+  {q:"Không khí là một chất tinh khiết chỉ bao gồm khí oxygen và khí nitrogen.", a:false},
+  {q:"Vi khuẩn là những sinh vật đơn bào, nhân sơ, có kích thước hiển vi.", a:true},
+  {q:"Trọng lượng của một vật không thay đổi khi đưa vật từ Trái Đất lên bề mặt Mặt Trăng.", a:false}
+];
+
+/* PHẦN III: 6 câu điền từ – lấy từ câu 51–55 và bổ sung 1 câu */
+const FILL = [
+  {q:"Sự chuyển từ thể rắn sang thể lỏng của chất được gọi là sự gì?", a:"nóng chảy", hint:"Gợi ý: điền 1 từ"},
+  {q:"Sự chuyển từ thể lỏng sang thể rắn của chất được gọi là sự gì?", a:"đông đặc", hint:"Gợi ý: điền 1 từ"},
+  {q:"Thành phần của không khí sạch gồm khoảng 78% khí gì?", a:"nitrogen", hint:"Gợi ý: tên khí bằng chữ"},
+  {q:"Thành phần của không khí sạch gồm khoảng 21% khí gì?", a:"oxygen", hint:"Gợi ý: tên khí bằng chữ"},
+  {q:"Lực hút của Trái Đất tác dụng lên mọi vật có khối lượng được gọi là gì?", a:"trọng lực", hint:"Gợi ý: điền 2 từ"},
+  {q:"Khi một vật chuyển động trượt trên bề mặt của một vật khác sẽ xuất hiện lực gì?", a:"ma sát trượt", hint:"Gợi ý: điền 3 từ"}
+];
+
+/* ================== CẤU HÌNH ================== */
+const SO_C1 = 12, SO_C2 = 8, SO_C3 = 6;
+const DIEM_C1 = 0.25, DIEM_C2 = 0.5, DIEM_C3 = 0.5;
+const SEND_URL = "https://script.google.com/macros/s/AKfycbwRlV83SDGhQZFsDyDErvOWoAh7IE5HVI9TG13LKypbMeQk7_GYq6oOZeNzr3rgiigdPQ/exec";
+
+const MAX_VIOLATIONS = 3;
+const MAX_LEAVE_SECONDS = 30;
+const GRACE_SECONDS = 1;
+
+/* ================== TIỆN ÍCH ================== */
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+function pad2(n){ return String(n).padStart(2,'0'); }
+function fmt(sec){
+  sec = Math.max(0, Math.floor(sec));
+  const h = Math.floor(sec/3600);
+  const m = Math.floor((sec%3600)/60);
+  const s = sec%60;
+  return (h>0 ? pad2(h)+':' : '') + pad2(m)+':'+pad2(s);
+}
+function toast(msg, isWarn){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.toggle('warn', !!isWarn);
+  t.classList.add('show');
+  clearTimeout(t._tm);
+  t._tm = setTimeout(()=>t.classList.remove('show'), 2800);
+}
+
+/* ============ HÀM CHUẨN HÓA ĐÁP ÁN ============ */
+function norm(s){
+  if(s === null || s === undefined) return "";
+  let t = String(s).trim()
+    .replace(/\s+/g," ")
+    .replace(/,/g,".")
+    .replace(/−/g,"-")
+    .trim();
+  if(/^-?\d+\.\d+$/.test(t)){
+    const val = parseFloat(t);
+    if(Number.isInteger(val)) return String(val);
+    return String(val).replace(".", ",");
+  }
+  if(/^-?\d+$/.test(t)){
+    t = t.replace(/^(-?)0+(\d)/, "$1$2");
+    return t;
+  }
+  return t.toLowerCase();
+}
+
+/* So sánh đáp án: ưu tiên so sánh công thức hóa học (bỏ chỉ số, khoảng trắng) */
+function eqAns(a, b){
+  if(a === null || b === null) return false;
+  const fa = flatFormula(a);
+  const fb = flatFormula(b);
+  if(fa === fb) return true;
+  return norm(a) === norm(b);
+}
+
+/* ================== TRẠNG THÁI ================== */
+let state = {
+  p1:[], p2:[], p3:[],
+  graded:false,
+  sent:false,
+  diem:{c1:0,c2:0,c3:0,total:0},
+  startTime:0,
+  elapsedSeconds:0,
+  timerId:null,
+  cauDung:"",
+  violations: 0,
+  violationLog: [],
+  leaveTime: 0,
+  leaveTimerId: null,
+  examStarted: false,
+  activeFillIndex: -1
+};
+
+/* ================== ĐỒNG HỒ ================== */
+function startTimer(){
+  state.startTime = Date.now();
+  state.elapsedSeconds = 0;
+  updateTimerUI();
+  state.timerId = setInterval(()=>{
+    state.elapsedSeconds = Math.floor((Date.now() - state.startTime)/1000);
+    updateTimerUI();
+  }, 250);
+}
+function stopTimer(){
+  if(state.timerId){ clearInterval(state.timerId); state.timerId = null; }
+  if(state.startTime){
+    state.elapsedSeconds = Math.floor((Date.now() - state.startTime)/1000);
+  }
+  updateTimerUI();
+}
+function updateTimerUI(){
+  document.getElementById('timerInfo').textContent = fmt(state.elapsedSeconds);
+}
+function updateViolationUI(){
+  const el = document.getElementById('violationInfo');
+  el.textContent = state.violations + " / " + MAX_VIOLATIONS;
+  el.className = 'val ' + (state.violations === 0 ? 'ok' : state.violations < MAX_VIOLATIONS ? 'warn' : 'danger');
+}
+
+/* ================== TẠO ĐỀ ================== */
+function buildQuiz(){
+  state.graded = false;
+  state.sent = false;
+  state.diem = {c1:0,c2:0,c3:0,total:0};
+
+  state.p1 = shuffle(MCQ).slice(0, SO_C1).map(it => ({
+    q: it.q, correct: it.a, opts: shuffle(it.opts)
+  }));
+  state.p2 = shuffle(TF).slice(0, SO_C2).map(it => ({
+    q: it.q, correct: it.a
+  }));
+  state.p3 = shuffle(FILL).slice(0, SO_C3).map(it => ({
+    q: it.q, correct: it.a, hint: it.hint || ""
+  }));
+}
+
+/* ================== BÀN PHÍM CÔNG THỨC ================== */
+const SUB_KEYS = [
+  {label:"₀", val:"₀"}, {label:"₁", val:"₁"}, {label:"₂", val:"₂"},
+  {label:"₃", val:"₃"}, {label:"₄", val:"₄"}, {label:"₅", val:"₅"},
+  {label:"₆", val:"₆"}, {label:"₇", val:"₇"}, {label:"₈", val:"₈"},
+  {label:"₉", val:"₉"}
+];
+const CHEM_KEYS = ["C","H","O","N","Cl","Br","Na","Ca","S","n","+","-","=","→"];
+
+function buildKeypad(){
+  const subRow1 = SUB_KEYS.slice(0,5).map(k =>
+    `<button type="button" class="kp-btn sub-btn" data-insert="${k.val}">${k.label}</button>`).join('');
+  const subRow2 = SUB_KEYS.slice(5,10).map(k =>
+    `<button type="button" class="kp-btn sub-btn" data-insert="${k.val}">${k.label}</button>`).join('');
+
+  return `
+    <div class="keypad">
+      <div class="kp-title">⌨️ Bàn phím công thức hóa học</div>
+      <div class="kp-row kp-row-4">${subRow1}</div>
+      <div class="kp-row kp-row-4">${subRow2}</div>
+      <div class="kp-row kp-row-4">
+        ${CHEM_KEYS.map(k =>
+          `<button type="button" class="kp-btn" data-insert="${k}">${k}</button>`).join('')}
+      </div>
+      <div class="kp-row kp-row-4">
+        <button type="button" class="kp-btn action-btn" data-action="space">␣ Trống</button>
+        <button type="button" class="kp-btn action-btn" data-action="clear">Xoá hết</button>
+        <button type="button" class="kp-btn del-btn" data-action="back">⌫ Xoá 1</button>
+        <button type="button" class="kp-btn action-btn" data-action="close">▼ Ẩn bàn phím</button>
+        <button type="button" class="kp-btn action-btn" data-action="open" style="grid-column:span 2">▲ Mở bàn phím</button>
+      </div>
+      <div class="kp-hint">💡 Bấm <b>ký hiệu</b> → bấm <b>chỉ số dưới</b> để tạo công thức. Hệ thống chấp nhận cả <b>CH4</b> và <b>CH₄</b>.</div>
+    </div>`;
+}
+
+/* ================== HIỂN THỊ ================== */
+const LETTERS = ['A','B','C','D'];
+function render(){
+  document.getElementById('p1box').innerHTML = state.p1.map((q,i)=>`
+    <div class="q" data-i="${i}">
+      <div class="qtext">Câu ${i+1}. ${h(q.q)}</div>
+      <div class="opts">
+        ${q.opts.map((o,j)=>`
+          <label class="opt" data-val="${o.replace(/"/g,'&quot;')}">
+            <input type="radio" name="p1_${i}" value="${o.replace(/"/g,'&quot;')}">
+            <span><b>${LETTERS[j]}.</b> ${h(o)}</span>
+          </label>`).join('')}
+      </div>
+    </div>`).join('');
+
+  document.getElementById('p2box').innerHTML = state.p2.map((q,i)=>`
+    <div class="q" data-i="${i}">
+      <div class="qtext">Câu ${i+1}. ${h(q.q)}</div>
+      <div class="tf">
+        <label class="opt" data-val="true">
+          <input type="radio" name="p2_${i}" value="true"><span>ĐÚNG</span>
+        </label>
+        <label class="opt" data-val="false">
+          <input type="radio" name="p2_${i}" value="false"><span>SAI</span>
+        </label>
+      </div>
+    </div>`).join('');
+
+  document.getElementById('p3box').innerHTML = state.p3.map((q,i)=>`
+    <div class="q fill" data-i="${i}">
+      <div class="qtext">Câu ${i+1}. ${h(q.q)}</div>
+      <input type="text" inputmode="text" id="p3_${i}" placeholder="Bấm vào đây rồi dùng bàn phím bên dưới..." autocomplete="off">
+      <div class="chem-preview empty" id="preview_${i}">Xem trước công thức...</div>
+      <div class="kp-hint" style="text-align:center">💡 ${q.hint || "Gõ công thức, bấm chỉ số dưới nếu cần"}</div>
+    </div>`).join('');
+
+  const kp = document.createElement('div');
+  kp.id = 'globalKeypad';
+  kp.innerHTML = buildKeypad();
+  kp.style.display = 'none';
+  const p3box = document.getElementById('p3box');
+  p3box.appendChild(kp);
+
+  bindFillEvents();
+
+  document.getElementById('result').classList.remove('show');
+  document.getElementById('btnSubmit').disabled = false;
+  document.getElementById('btnSubmit').textContent = "✅ CHẤM BÀI VÀ GỬI KẾT QUẢ";
+  document.getElementById('btnSend').style.display = 'none';
+}
+
+/* ================== SỰ KIỆN Ô ĐIỀN + BÀN PHÍM ================== */
+function bindFillEvents(){
+  const kp = document.getElementById('globalKeypad');
+
+  state.p3.forEach((q,i)=>{
+    const inp = document.getElementById('p3_'+i);
+    const prev = document.getElementById('preview_'+i);
+    if(!inp) return;
+
+    inp.addEventListener('focus', ()=>{
+      state.activeFillIndex = i;
+      kp.style.display = 'block';
+      const parent = inp.closest('.q');
+      parent.parentNode.insertBefore(kp, parent.nextSibling);
+      updatePreview(i);
+    });
+
+    inp.addEventListener('input', ()=> updatePreview(i));
+    inp.addEventListener('keyup', ()=> updatePreview(i));
+  });
+
+  kp.querySelectorAll('button[data-insert]').forEach(btn=>{
+    btn.addEventListener('click', (e)=>{
+      e.preventDefault();
+      insertToActive(btn.getAttribute('data-insert'));
+    });
+  });
+  kp.querySelectorAll('button[data-action]').forEach(btn=>{
+    btn.addEventListener('click', (e)=>{
+      e.preventDefault();
+      const act = btn.getAttribute('data-action');
+      if(act === 'back') backspaceActive();
+      else if(act === 'clear') clearActive();
+      else if(act === 'space') insertToActive(' ');
+      else if(act === 'close'){ kp.style.display = 'none'; }
+      else if(act === 'open'){ kp.style.display = 'block'; }
+    });
+  });
+}
+
+function insertToActive(txt){
+  const i = state.activeFillIndex;
+  if(i < 0) return;
+  const inp = document.getElementById('p3_'+i);
+  if(!inp || inp.disabled) return;
+  const start = inp.selectionStart ?? inp.value.length;
+  const end   = inp.selectionEnd   ?? inp.value.length;
+  inp.value = inp.value.slice(0,start) + txt + inp.value.slice(end);
+  const pos = start + txt.length;
+  inp.setSelectionRange(pos, pos);
+  inp.focus();
+  updatePreview(i);
+}
+function backspaceActive(){
+  const i = state.activeFillIndex;
+  if(i < 0) return;
+  const inp = document.getElementById('p3_'+i);
+  if(!inp || inp.disabled) return;
+  const start = inp.selectionStart ?? inp.value.length;
+  const end   = inp.selectionEnd   ?? inp.value.length;
+  if(start !== end){
+    inp.value = inp.value.slice(0,start) + inp.value.slice(end);
+    inp.setSelectionRange(start,start);
+  } else if(start > 0){
+    inp.value = inp.value.slice(0,start-1) + inp.value.slice(start);
+    inp.setSelectionRange(start-1,start-1);
+  }
+  inp.focus();
+  updatePreview(i);
+}
+function clearActive(){
+  const i = state.activeFillIndex;
+  if(i < 0) return;
+  const inp = document.getElementById('p3_'+i);
+  if(!inp || inp.disabled) return;
+  inp.value = "";
+  inp.focus();
+  updatePreview(i);
+}
+
+function updatePreview(i){
+  const inp = document.getElementById('p3_'+i);
+  const prev = document.getElementById('preview_'+i);
+  if(!inp || !prev) return;
+  const raw = inp.value.trim();
+  if(!raw){
+    prev.classList.add('empty');
+    prev.textContent = "Xem trước công thức...";
+    return;
+  }
+  prev.classList.remove('empty');
+  prev.innerHTML = prettyFormula(raw);
+}
+
+function prettyFormula(s){
+  let t = String(s);
+  t = subToNum(t);
+  t = supToNum(t);
+  t = t.replace(/([A-Za-z\)])(\d+)/g, (m,ch,num)=>{
+    const subs = num.split('').map(d => "₀₁₂₃₄₅₆₇₈₉"[+d]).join('');
+    return ch + subs;
+  });
+  return t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+/* ================== CHẤM BÀI ================== */
+function grade(autoSubmit, reason){
+  if(state.graded){ toast("Bạn đã nộp bài rồi!"); return; }
+
+  const name = document.getElementById('sName').value.trim();
+  const cls  = document.getElementById('sClass').value.trim();
+
+  if(!autoSubmit){
+    if(!name || !cls){
+      toast("Vui lòng nhập Họ tên và Lớp trước khi chấm bài!");
+      return;
+    }
+    if(!confirm("Bạn có chắc chắn muốn NỘP BÀI? Mỗi học sinh chỉ được làm 1 lần duy nhất.")) return;
+  } else {
+    toast("⚠️ TỰ ĐỘNG NỘP BÀI: " + reason, true);
+  }
+
+  stopTimer();
+  const timeThisAttempt = state.elapsedSeconds;
+
+  let d1 = 0, d2 = 0, d3 = 0;
+  const dung1 = [], dung2 = [], dung3 = [];
+
+  state.p1.forEach((q,i)=>{
+    const sel = document.querySelector(`input[name="p1_${i}"]:checked`);
+    const chosen = sel ? sel.value : null;
+    if(chosen !== null && eqAns(chosen, q.correct)){
+      d1 += DIEM_C1;
+      dung1.push("C" + (i+1));
+    }
+  });
+
+  state.p2.forEach((q,i)=>{
+    const sel = document.querySelector(`input[name="p2_${i}"]:checked`);
+    const chosen = sel ? (sel.value === "true") : null;
+    if(chosen === q.correct){
+      d2 += DIEM_C2;
+      dung2.push("C" + (i+1));
+    }
+  });
+
+  state.p3.forEach((q,i)=>{
+    const inp = document.getElementById('p3_'+i);
+    const val = inp ? inp.value.trim() : "";
+    if(eqAns(val, q.correct)){
+      d3 += DIEM_C3;
+      dung3.push("C" + (i+1));
+    }
+  });
+
+  const total = d1 + d2 + d3;
+  state.diem = {c1:d1, c2:d2, c3:d3, total:total};
+  state.graded = true;
+  state.elapsedSeconds = timeThisAttempt;
+
+  state.cauDung =
+    "P1[" + (dung1.length ? dung1.join(" ") : "không có") + "] " +
+    "P2[" + (dung2.length ? dung2.join(" ") : "không có") + "] " +
+    "P3[" + (dung3.length ? dung3.join(" ") : "không có") + "]";
+
+  document.querySelectorAll('#p1box input, #p2box input, #p3box input')
+    .forEach(inp => { inp.disabled = true; });
+  document.getElementById('sName').disabled = true;
+  document.getElementById('sClass').disabled = true;
+  document.getElementById('btnSubmit').disabled = true;
+  document.getElementById('btnSubmit').textContent = "🚫 ĐÃ NỘP BÀI";
+
+  document.getElementById('scoreBig').textContent =
+    (Math.round(total*100)/100).toFixed(2).replace(/\.00$/,'') + " / 10";
+  document.getElementById('scoreDetail').innerHTML = `
+    <div>Phần I: ${Math.round(d1*100)/100} / 3</div>
+    <div>Phần II: ${Math.round(d2*100)/100} / 4</div>
+    <div>Phần III: ${Math.round(d3*100)/100} / 3</div>`;
+
+  document.getElementById('timeResult').innerHTML =
+    `⏱️ Thời gian làm bài: <b>${fmt(timeThisAttempt)}</b>`;
+
+  document.getElementById('result').classList.add('show');
+  document.getElementById('result').scrollIntoView({behavior:'smooth', block:'center'});
+
+  const kp = document.getElementById('globalKeypad');
+  if(kp) kp.style.display = 'none';
+
+  sendResult(reason || "");
+}
+
+/* ================== GỬI KẾT QUẢ ================== */
+async function sendResult(reason){
+  if(!state.graded){ toast("Hãy chấm bài trước khi gửi kết quả!"); return; }
+  if(state.sent){ toast("Kết quả đã được gửi rồi!"); return; }
+
+  const name = document.getElementById('sName').value.trim() || "(chưa nhập)";
+  const cls  = document.getElementById('sClass').value.trim() || "(chưa nhập)";
+
+  const viPhamInfo = state.violations === 0
+    ? ""
+    : ` | VI PHẠM: ${state.violations} lần rời tab${reason ? " – " + reason : ""}`;
+
+  const data = {
+    hoTen: name,
+    lop: cls,
+    diem: Math.round(state.diem.total*100)/100,
+    cauDung: state.cauDung + viPhamInfo
+  };
+
+  const btnSend = document.getElementById('btnSend');
+  btnSend.disabled = true;
+
+  try{
+    await fetch(SEND_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify(data)
+    });
+    state.sent = true;
+    toast("✅ Đã gửi kết quả thành công!");
+  }catch(e){
+    try{
+      const qs = new URLSearchParams(data).toString();
+      await fetch(SEND_URL + "?" + qs, {mode:'no-cors'});
+      state.sent = true;
+      toast("✅ Đã gửi kết quả thành công!");
+    }catch(err){
+      toast("❌ Gửi thất bại! Bấm nút GỬI LẠI để thử lại.");
+      btnSend.disabled = false;
+      btnSend.style.display = 'block';
+      btnSend.textContent = "📤 GỬI LẠI KẾT QUẢ";
+    }
+  }
+}
+
+/* =============================================================
+   CHỐNG GIAN LẬN
+   ============================================================= */
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('long-press', e => e.preventDefault());
+document.addEventListener('copy', e => e.preventDefault());
+document.addEventListener('cut', e => e.preventDefault());
+document.addEventListener('selectstart', e => {
+  if(e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA'){
+    e.preventDefault();
+  }
+});
+
+document.addEventListener('keydown', function(e){
+  if(e.key === 'PrintScreen' || e.keyCode === 44){
+    e.preventDefault();
+    flashBlur("Phím chụp màn hình đã bị vô hiệu hoá");
+  }
+  if(e.metaKey && e.shiftKey && ['3','4','5'].includes(e.key)) e.preventDefault();
+  if(e.ctrlKey && e.shiftKey && e.key === 'S') e.preventDefault();
+  if(e.key === 'F12') e.preventDefault();
+});
+
+document.addEventListener('keyup', function(e){
+  if(e.key === 'PrintScreen' || e.keyCode === 44){
+    navigator.clipboard && navigator.clipboard.writeText("").catch(()=>{});
+  }
+});
+
+function flashBlur(msg){
+  const body = document.body;
+  body.classList.add('blurred');
+  const ov = document.getElementById('blurOverlay');
+  ov.classList.add('show');
+  const sub = ov.querySelector('.sub');
+  if(sub) sub.innerHTML = msg + "<br>Hành vi này đã được ghi lại.";
+  setTimeout(()=>{
+    body.classList.remove('blurred');
+    ov.classList.remove('show');
+  }, 1500);
+}
+
+function handleLeave(){
+  if(!state.examStarted || state.graded) return;
+
+  state.leaveTime = Date.now();
+  state.violations += 1;
+  state.violationLog.push({
+    time: new Date().toLocaleTimeString('vi-VN'),
+    type: 'leave'
+  });
+  updateViolationUI();
+
+  document.body.classList.add('blurred');
+  document.getElementById('blurOverlay').classList.add('show');
+
+  if(state.violations >= MAX_VIOLATIONS){
+    autoSubmit("Đã rời màn hình đủ " + MAX_VIOLATIONS + " lần");
+    return;
+  }
+
+  if(state.leaveTimerId) clearTimeout(state.leaveTimerId);
+  state.leaveTimerId = setTimeout(()=>{
+    autoSubmit("Rời màn hình quá " + MAX_LEAVE_SECONDS + " giây");
+  }, MAX_LEAVE_SECONDS * 1000);
+}
+
+function handleReturn(){
+  if(!state.examStarted || state.graded) return;
+
+  const leftDur = state.leaveTime ? (Date.now() - state.leaveTime)/1000 : 0;
+
+  if(state.leaveTimerId){ clearTimeout(state.leaveTimerId); state.leaveTimerId = null; }
+
+  if(leftDur < GRACE_SECONDS && state.violations > 0){
+    state.violations -= 1;
+    state.violationLog.pop();
+    updateViolationUI();
+    document.body.classList.remove('blurred');
+    document.getElementById('blurOverlay').classList.remove('show');
+    return;
+  }
+
+  document.body.classList.remove('blurred');
+  document.getElementById('blurOverlay').classList.remove('show');
+  showWarnModal();
+}
+
+document.addEventListener('visibilitychange', function(){
+  if(document.hidden) handleLeave();
+  else handleReturn();
+});
+
+window.addEventListener('blur', function(){
+  setTimeout(()=>{
+    if(document.hidden || !document.hasFocus()){
+      if(!document.body.classList.contains('blurred')) handleLeave();
+    }
+  }, 100);
+});
+window.addEventListener('focus', function(){
+  if(document.body.classList.contains('blurred')){
+    handleReturn();
+  }
+});
+
+window.addEventListener('beforeunload', function(e){
+  if(state.examStarted && !state.graded){
+    e.preventDefault();
+    e.returnValue = "Bài làm sẽ bị mất. Bạn có chắc muốn rời đi?";
+    return e.returnValue;
+  }
+});
+
+function showWarnModal(){
+  const modal = document.getElementById('warnModal');
+  const countEl = document.getElementById('warnCount');
+  const msgEl = document.getElementById('warnMsg');
+
+  countEl.textContent = `Lần ${state.violations} / ${MAX_VIOLATIONS}`;
+  msgEl.textContent = "Bạn vừa rời khỏi màn hình làm bài. Hệ thống đã ghi nhận hành vi này.";
+
+  if(state.violations === MAX_VIOLATIONS - 1){
+    msgEl.textContent = "⚠️ CHÚ Ý: Bạn chỉ còn 1 lần nữa. Vi phạm tiếp theo sẽ bị tự động nộp bài!";
+  }
+
+  modal.classList.add('show');
+}
+
+document.getElementById('warnBtn').addEventListener('click', function(){
+  document.getElementById('warnModal').classList.remove('show');
+});
+
+function autoSubmit(reason){
+  if(state.graded) return;
+  if(state.leaveTimerId){ clearTimeout(state.leaveTimerId); state.leaveTimerId = null; }
+  document.body.classList.remove('blurred');
+  document.getElementById('blurOverlay').classList.remove('show');
+  document.getElementById('warnModal').classList.remove('show');
+  grade(true, reason);
+}
+
+/* ================== BẮT ĐẦU LÀM BÀI ================== */
+function startExam(){
+  document.getElementById('startOverlay').classList.add('hide');
+
+  const el = document.documentElement;
+  const reqFS = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+  if(reqFS){
+    reqFS.call(el).catch(()=>{});
+  }
+
+  if(screen.orientation && screen.orientation.lock){
+    screen.orientation.lock('portrait').catch(()=>{});
+  }
+
+  state.examStarted = true;
+  state.violations = 0;
+  state.violationLog = [];
+  updateViolationUI();
+
+  buildQuiz();
+  render();
+  startTimer();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+document.getElementById('btnStart').addEventListener('click', startExam);
+document.getElementById('btnSubmit').addEventListener('click', () => grade(false));
+document.getElementById('btnSend').addEventListener('click', () => sendResult(""));
+</script>
+</body>
+</html>
